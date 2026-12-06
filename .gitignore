@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+reservas.db
+.agents/
+skills-lock.json

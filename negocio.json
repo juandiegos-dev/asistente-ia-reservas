@@ -1,0 +1,86 @@
+{
+  "nombre": "Clínica Dental Sonrisa",
+  "eslogan": "Tu sonrisa, nuestra prioridad",
+  "ciudad": "Huánuco, Perú",
+  "direccion": "Jr. General Prado 845, Huánuco (a dos cuadras de la Plaza de Armas)",
+  "referencia": "Frente al Banco de la Nación, segundo piso",
+  "telefono": "+51 962 345 678",
+  "whatsapp": "+51 962 345 678",
+  "email": "citas@clinicasonrisa.pe",
+  "moneda": "Soles peruanos (S/)",
+  "horario_texto": [
+    "Lunes a viernes: 08:00 a 20:00",
+    "Sábados: 09:00 a 14:00",
+    "Domingos y feriados: cerrado"
+  ],
+  "horario_atencion": {
+    "lunes": { "apertura": "08:00", "cierre": "20:00" },
+    "martes": { "apertura": "08:00", "cierre": "20:00" },
+    "miercoles": { "apertura": "08:00", "cierre": "20:00" },
+    "jueves": { "apertura": "08:00", "cierre": "20:00" },
+    "viernes": { "apertura": "08:00", "cierre": "20:00" },
+    "sabado": { "apertura": "09:00", "cierre": "14:00" },
+    "domingo": null
+  },
+  "servicios": [
+    {
+      "nombre": "Consulta y diagnóstico",
+      "precio": 50,
+      "duracion_min": 30,
+      "descripcion": "Evaluación completa, odontograma y plan de tratamiento personalizado."
+    },
+    {
+      "nombre": "Limpieza dental (profilaxis)",
+      "precio": 80,
+      "duracion_min": 45,
+      "descripcion": "Destartraje con ultrasonido, pulido y aplicación de flúor."
+    },
+    {
+      "nombre": "Curación con resina",
+      "precio": 90,
+      "duracion_min": 45,
+      "descripcion": "Restauración estética de caries con resina del color del diente (precio por pieza)."
+    },
+    {
+      "nombre": "Extracción simple",
+      "precio": 100,
+      "duracion_min": 45,
+      "descripcion": "Extracción de pieza dental sin complicaciones quirúrgicas, con anestesia local."
+    },
+    {
+      "nombre": "Endodoncia",
+      "precio": 350,
+      "duracion_min": 90,
+      "descripcion": "Tratamiento de conducto en pieza anterior. Piezas posteriores se cotizan en consulta."
+    },
+    {
+      "nombre": "Blanqueamiento dental",
+      "precio": 450,
+      "duracion_min": 60,
+      "descripcion": "Blanqueamiento en consultorio con lámpara LED, una sesión."
+    },
+    {
+      "nombre": "Odontopediatría",
+      "precio": 60,
+      "duracion_min": 30,
+      "descripcion": "Atención dental para niños de 2 a 12 años: control, sellantes y prevención."
+    },
+    {
+      "nombre": "Ortodoncia (brackets metálicos)",
+      "precio": 2500,
+      "duracion_min": 90,
+      "descripcion": "Instalación de brackets metálicos. Incluye controles mensuales durante el primer año. Se puede pagar en cuotas."
+    }
+  ],
+  "metodos_pago": ["Efectivo", "Yape", "Plin", "Tarjetas Visa y Mastercard"],
+  "equipo": [
+    { "nombre": "Dra. Lucía Ramírez Soto", "especialidad": "Ortodoncia y odontología general" },
+    { "nombre": "Dr. Carlos Espinoza Vela", "especialidad": "Endodoncia y cirugía oral" }
+  ],
+  "politicas": [
+    "Se recomienda llegar 10 minutos antes de la cita.",
+    "Las citas pueden cancelarse o reprogramarse con al menos 24 horas de anticipación.",
+    "Menores de edad deben asistir acompañados de un padre o apoderado.",
+    "Los precios incluyen IGV."
+  ]
+}

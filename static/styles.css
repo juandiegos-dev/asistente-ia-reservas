@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   Clínica Dental Sonrisa — Recepción digital y libro de agenda
+   Paleta clínica fría (porcelana, tinta clínica, azul consulta, esmalte, sutura)
+   Tipografía: Instrument Sans (eje variable wdth 75..100 + cifras tabulares)
+   ========================================================================== */
+
+:root {
+  --porcelain: #F4F7FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #EDF2F7;
+  --ink: #0F2A44;
+  --ink-body: #1E3650;
+  --slate: #5A6A7E;
+  --slate-muted: #7C8B9E;
+  --enamel: #DCE5EF;
+  --enamel-strong: #C3D2E2;
+
+  --consult-blue: #1E5BC6;
+  --consult-blue-hover: #1749A3;
+  --consult-blue-tint: #E8F0FC;
+
+  --suture: #17876A;
+  --suture-tint: #E4F5EF;
+  --amber: #B26A0B;
+  --amber-tint: #FDF3E1;
+  --crimson: #B83232;
+  --crimson-tint: #FCEAEA;
+
+  --radius-panel: 20px;
+  --radius-control: 11px;
+  --radius-row: 10px;
+  --radius-pill: 999px;
+
+  --shadow-elevated: 0 1px 2px rgba(15, 42, 68, 0.05), 0 14px 34px -12px rgba(15, 42, 68, 0.12);
+  --focus-ring: 0 0 0 3px rgba(30, 91, 198, 0.24);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--porcelain);
+  color: var(--ink);
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--consult-blue);
+  outline-offset: 2px;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Utilidad tipográfica: cifras condensadas de agenda clínica */
+.condensed-num {
+  font-variation-settings: "wdth" 78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Cabecera / Masthead
+   ========================================================================== */
+.mast {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--enamel);
+}
+
+.mast-row {
+  min-height: 70px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.clinic-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.clinic-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background-color: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.clinic-mark svg {
+  width: 21px;
+  height: 21px;
+}
+
+.clinic-titles h1 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.clinic-sub {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--slate);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sep {
+  color: var(--enamel-strong);
+}
+
+.phone-link {
+  color: var(--ink-body);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.phone-link:hover {
+  color: var(--consult-blue);
+  text-decoration: underline;
+}
+
+.mast-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--suture-tint);
+  color: var(--suture);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.open-status.is-closed {
+  background-color: var(--surface-subtle);
+  color: var(--slate);
+}
+
+.status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.api-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--slate);
+  text-decoration: none;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--enamel);
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.api-link:hover {
+  color: var(--consult-blue);
+  border-color: var(--consult-blue);
+  background-color: var(--consult-blue-tint);
+}
+
+/* ==========================================================================
+   Área de trabajo (5/12 chat elevado | 7/12 libro de agenda)
+   ========================================================================== */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr);
+  gap: 28px;
+  padding-top: 26px;
+  padding-bottom: 44px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Columna izquierda: Recepción virtual (única superficie elevada con sombra)
+   ========================================================================== */
+.desk-chat {
+  background-color: var(--surface);
+  border: 1px solid var(--enamel);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 118px);
+  min-height: 590px;
+  max-height: 820px;
+  position: sticky;
+  top: 24px;
+  overflow: hidden;
+}
+
+.chat-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--enamel);
+}
+
+.sonri-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--consult-blue);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.chat-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-head h2 {
+  font-size: 0.975rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chat-head-copy p {
+  margin-top: 3px;
+  font-size: 0.8125rem;
+  color: var(--slate);
+  max-width: 48ch;
+}
+
+.ghost-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--enamel);
+  background-color: var(--surface);
+  color: var(--slate);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.ghost-icon:hover {
+  color: var(--ink);
+  border-color: var(--enamel-strong);
+  background-color: var(--porcelain);
+}
+
+/* Flujo de mensajes */
+.chat-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.turn-assistant {
+  align-self: flex-start;
+}
+
+.turn-user {
+  align-self: flex-end;
+}
+
+.turn-body {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  max-width: 62ch;
+  word-wrap: break-word;
+}
+
+/* Mensajes de Sonri: ficha clínica con filete izquierdo azul */
+.turn-assistant .turn-body {
+  background-color: var(--porcelain);
+  color: var(--ink-body);
+  border-left: 3px solid var(--consult-blue);
+  border-radius: 4px 14px 14px 4px;
+  padding: 11px 15px;
+}
+
+/* Mensajes del paciente: tinta clínica sólida */
+.turn-user .turn-body {
+  background-color: var(--ink);
+  color: var(--surface);
+  border-radius: 14px 14px 3px 14px;
+  padding: 10px 15px;
+}
+
+.turn-error .turn-body {
+  background-color: var(--crimson-tint);
+  color: var(--crimson);
+  border-left: 3px solid var(--crimson);
+}
+
+.turn-body p + p {
+  margin-top: 8px;
+}
+
+.turn-body ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.turn-body li + li {
+  margin-top: 3px;
+}
+
+/* Indicador animado de "escribiendo…" */
+.turn-typing .turn-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+}
+
+.typing-caption {
+  font-size: 0.8125rem;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+.typing-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+}
+
+.typing-bars i {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--consult-blue);
+  animation: cadence 1.05s ease-in-out infinite;
+}
+
+.typing-bars i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-bars i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes cadence {
+  0%, 100% {
+    transform: scaleY(0.55);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1.45);
+    opacity: 1;
+  }
+}
+
+/* Preguntas rápidas sugeridas */
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 20px 12px;
+  border-top: 1px solid var(--surface-subtle);
+  background-color: var(--surface);
+}
+
+.prompt-pill {
+  border: 1px solid var(--enamel);
+  background-color: var(--surface);
+  color: var(--ink-body);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.prompt-pill:hover {
+  border-color: var(--consult-blue);
+  background-color: var(--consult-blue-tint);
+  color: var(--consult-blue);
+}
+
+.prompt-pill[data-action="focus-booking"] {
+  border-color: #B9D0F6;
+  background-color: var(--consult-blue-tint);
+  color: var(--consult-blue);
+  font-weight: 600;
+}
+
+.prompt-pill[data-action="focus-booking"]:hover {
+  background-color: var(--consult-blue);
+  border-color: var(--consult-blue);
+  color: var(--surface);
+}
+
+/* Compositor */
+.chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--enamel);
+  background-color: var(--surface);
+}
+
+.chat-composer textarea {
+  flex: 1;
+  resize: none;
+  overflow-y: hidden;
+  min-height: 44px;
+  max-height: 132px;
+  border: 1px solid var(--enamel-strong);
+  border-radius: var(--radius-control);
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background-color: var(--porcelain);
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.chat-composer textarea::placeholder {
+  color: var(--slate-muted);
+}
+
+.chat-composer textarea:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--consult-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.send-btn {
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--consult-blue);
+  color: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+
+.send-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.send-btn:hover:not(:disabled) {
+  background-color: var(--consult-blue-hover);
+}
+
+.send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Columna derecha: Libro de agenda (superficies planas delimitadas por esmalte)
+   ========================================================================== */
+.desk-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.agenda-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.agenda-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.agenda-caption {
+  margin-top: 3px;
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+
+.sync-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--suture);
+}
+
+/* ---------- Tira semanal protagonista ---------- */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.day-cell {
+  appearance: none;
+  border: 1px solid var(--enamel);
+  background-color: var(--surface);
+  border-radius: 13px;
+  padding: 10px 10px 9px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.day-cell:hover:not(.is-selected) {
+  border-color: var(--consult-blue);
+}
+
+.day-cell.is-closed {
+  background-color: var(--surface-subtle);
+  color: var(--slate-muted);
+}
+
+.day-cell.is-selected {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.day-cell-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.day-dow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--slate);
+  text-transform: capitalize;
+}
+
+.day-cell.is-selected .day-dow {
+  color: #B7CBE3;
+}
+
+.day-today-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--consult-blue);
+}
+
+.day-cell.is-selected .day-today-tag {
+  color: #8AB4F8;
+}
+
+.day-num {
+  font-variation-settings: "wdth" 76;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.day-load-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.day-cell.is-selected .day-load-track {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.day-load-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--consult-blue);
+  transition: width 220ms ease;
+}
+
+.day-cell.is-selected .day-load-fill {
+  background-color: #6EA4F8;
+}
+
+.day-count {
+  font-size: 0.73rem;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-cell.is-selected .day-count {
+  color: #D7E4F4;
+}
+
+/* ---------- Banner de feedback en contexto ---------- */
+.feedback-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--suture);
+  background-color: var(--suture-tint);
+  color: var(--ink);
+  font-size: 0.875rem;
+  animation: settle 220ms ease-out;
+}
+
+.feedback-banner.is-cancel {
+  border-color: var(--amber);
+  background-color: var(--amber-tint);
+}
+
+.feedback-banner.is-error {
+  border-color: var(--crimson);
+  background-color: var(--crimson-tint);
+}
+
+.feedback-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--suture);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.feedback-banner.is-cancel .feedback-icon {
+  background-color: var(--amber);
+}
+
+.feedback-banner.is-error .feedback-icon {
+  background-color: var(--crimson);
+}
+
+.feedback-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.feedback-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.feedback-close {
+  border: none;
+  background: transparent;
+  color: var(--slate);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.feedback-close:hover {
+  color: var(--ink);
+  background-color: rgba(15, 42, 68, 0.06);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Hoja de agenda (ledger) ---------- */
+.day-sheet,
+.booking-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--enamel);
+  border-radius: var(--radius-panel);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--enamel);
+}
+
+.sheet-day-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.sheet-day-sub {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.scope-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background-color: var(--porcelain);
+  border: 1px solid var(--enamel);
+}
+
+.scope-btn {
+  border: none;
+  background: transparent;
+  color: var(--slate);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.scope-btn.is-active {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(15, 42, 68, 0.08);
+}
+
+.cancel-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--slate);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cancel-check input {
+  accent-color: var(--consult-blue);
+  width: 15px;
+  height: 15px;
+}
+
+/* Filas cronológicas */
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 6px 12px 10px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 10px;
+  border-radius: var(--radius-row);
+  transition: background-color 160ms ease;
+}
+
+.ledger-row + .ledger-row {
+  border-top: 1px solid var(--surface-subtle);
+}
+
+.ledger-row:hover {
+  background-color: var(--porcelain);
+}
+
+.ledger-row.is-just-created {
+  background-color: var(--suture-tint);
+  outline: 1px solid #9AD7C4;
+}
+
+.ledger-row.is-cancelada {
+  opacity: 0.58;
+}
+
+.ledger-time {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid var(--enamel);
+  padding-right: 10px;
+}
+
+.ledger-hour {
+  font-variation-settings: "wdth" 75;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.ledger-date-mini {
+  margin-top: 2px;
+  font-variation-settings: "wdth" 82;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.ledger-main {
+  min-width: 0;
+}
+
+.ledger-patient {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ledger-row.is-cancelada .ledger-patient {
+  text-decoration: line-through;
+}
+
+.ledger-detail {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--slate);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-service {
+  color: var(--ink-body);
+  font-weight: 500;
+}
+
+.ledger-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.state-tag {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  text-transform: capitalize;
+}
+
+.state-confirmada {
+  background-color: var(--suture-tint);
+  color: var(--suture);
+}
+
+.state-pendiente {
+  background-color: var(--amber-tint);
+  color: var(--amber);
+}
+
+.state-cancelada {
+  background-color: var(--surface-subtle);
+  color: var(--slate);
+}
+
+.cancel-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--enamel);
+  background-color: var(--surface);
+  color: var(--slate);
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.cancel-btn:hover {
+  border-color: #E7A6A6;
+  color: var(--crimson);
+  background-color: var(--crimson-tint);
+}
+
+.cancel-btn.is-confirming {
+  border-color: var(--crimson);
+  background-color: var(--crimson);
+  color: var(--surface);
+}
+
+.ledger-empty {
+  padding: 28px 16px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--slate);
+  font-size: 0.875rem;
+}
+
+.ledger-empty strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.925rem;
+  margin-bottom: 2px;
+}
+
+.secondary-btn {
+  border: 1px solid var(--consult-blue);
+  background-color: var(--consult-blue-tint);
+  color: var(--consult-blue);
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.secondary-btn:hover {
+  background-color: var(--consult-blue);
+  color: var(--surface);
+}
+
+.ledger-skeleton {
+  height: 58px;
+  margin: 6px 4px;
+  border-radius: var(--radius-row);
+  background-color: var(--porcelain);
+}
+
+/* ---------- Panel de nueva cita + cuadrícula de horarios ---------- */
+.booking-panel {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.booking-panel.is-highlighted {
+  border-color: var(--consult-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.booking-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--enamel);
+}
+
+.booking-head h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.booking-head p {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+
+.price-preview {
+  font-variation-settings: "wdth" 84;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--consult-blue);
+  background-color: var(--consult-blue-tint);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.booking-form {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-row-service {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.field input,
+.field select {
+  height: 42px;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--enamel-strong);
+  background-color: var(--surface);
+  font-size: 0.9rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.field input::placeholder {
+  color: var(--slate-muted);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--consult-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.field.invalid input,
+.field.invalid select {
+  border-color: var(--crimson);
+}
+
+/* Selector táctil de horas */
+.slot-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slot-hint {
+  font-size: 0.78rem;
+  color: var(--slate);
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 7px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+  background-color: var(--porcelain);
+  border: 1px solid var(--enamel);
+  min-height: 58px;
+}
+
+.slot-field.invalid .slot-grid {
+  border-color: var(--crimson);
+}
+
+.slot-btn {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--enamel);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-variation-settings: "wdth" 82;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.slot-btn:hover:not(:disabled):not(.is-picked) {
+  border-color: var(--consult-blue);
+  color: var(--consult-blue);
+}
+
+.slot-btn.is-picked {
+  background-color: var(--consult-blue);
+  border-color: var(--consult-blue);
+  color: var(--surface);
+}
+
+.slot-btn:disabled {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--slate-muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slot-placeholder {
+  grid-column: 1 / -1;
+  font-size: 0.83rem;
+  color: var(--slate);
+  padding: 6px 2px;
+}
+
+.booking-submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.form-error {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--crimson);
+  min-height: 1.2em;
+}
+
+.primary-cta {
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--consult-blue);
+  color: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease;
+}
+
+.primary-cta:hover:not(:disabled) {
+  background-color: var(--consult-blue-hover);
+}
+
+.primary-cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Accesibilidad de movimiento y adaptación responsive
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .desk-chat {
+    position: static;
+    height: 580px;
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 0 16px;
+  }
+
+  .mast-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mast-right {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .week-strip {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .day-cell {
+    min-width: 84px;
+    flex-shrink: 0;
+  }
+
+  .field-row,
+  .field-row-service {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-row {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .ledger-side {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+
+  .booking-submit-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primary-cta {
+    width: 100%;
+  }
+}
